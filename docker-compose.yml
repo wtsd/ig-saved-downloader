@@ -1,0 +1,8 @@
+services:
+  ig-saved-downloader:
+    build: .
+    image: ig-saved-downloader:latest
+    container_name: ig-saved-downloader
+    volumes:
+      - ./data:/app/data
+    command: ["python", "ig_saved_downloader.py", "--headless", "--max-posts", "500", "--sleep", "1.5"]
